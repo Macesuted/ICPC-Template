@@ -52,9 +52,9 @@
 \pagestyle{fancy}
 \setlength{\headsep}{0.1cm}
 
-\chead{Nemesis}
+\chead{Nemesis and Problem Sheet Coming}
 \rhead{Page \thepage}
-\lhead{上海交通大学 Shanghai Jiao Tong University}
+\lhead{上海交旦大学 Shanghai Jiao Dan University}
  
 %configure space between the two columns
 \setlength{\columnsep}{13pt}
@@ -207,20 +207,43 @@
 		\end{small}
 		\newpage
 		\begin{spacing}{0.6}
+			\section{Appendix}
+				\subsection{Constant Table 常数表}
+				\label{randomprimes}
+				\begin{small}
+					\setlength{\parindent}{0em}\setlength{\parskip}{0em}\renewcommand{\baselinestretch}{.8}
+					\texttt{\input{|"python src/Miscellany/randomprimes.py 500 1e3 3e4 1e5 3e5 1e6 2e6 5e6 1e7 2e7 1e9 2e9"}}
+					\texttt{\textbf{NTT} 976224257 r=3 (20)
+					985661441 r=3 (22)
+					998244353 r=3 (23)\\
+					1004535809 r=3 (21)
+					1007681537 r=3 (20)
+					1012924417 r=5 (21)\\
+					1045430273 r=3 (20)
+					1051721729 r=6 (20)
+					1053818881 r=7 (20)				
+					}
+				\end{small}
+				\input{src/TipsandHints/Addon.tex}
+				\begin{spacing}{0.4}
+				\subsection{Formulas 公式表}
+					\input{src/tbr/appendix-Formula.tex}
+				\subsection{Calculus, Integration Table 导数积分表}
+					\input{src/TipsandHints/CalculusTable.tex}
+					\input{src/TipsandHints/IntegrationTable_NewMeta.tex}
+			%	\subsection{Java Template}
+			%		\inputminted{java}{src/Miscellany/Main.java}
+				\subsection{Python Hint}
+					\inputminted{python}{src/Miscellany/py.py}
+				\end{spacing}
 			
 			\section{Geometry}
-				\subsection{二维几何基础操作}
+				\subsection{二维几何基础操作 Geomermertry}
 				%\subsection{凸包}
-					\inputminted{cpp}{src/Geometry/凸包.cpp}
-					\inputminted{cpp}{src/Geometry/闵可夫斯基和.cpp}
-					\inputminted{cpp}{src/Geometry/geo.cpp}
-				%	\inputminted{cpp}{src/Geometry/far_pair.cpp}
-				% \subsection{直线半平面交}
-					\inputminted{cpp}{src/Geometry/半平面交.cpp}
-				\subsection{整数半平面交}
-					\inputminted{cpp}{src/Geometry/integral_hpi.cpp}
-				\subsection{凸包询问：凸包内、切点、交点、最近点}
-					\inputminted{cpp}{src/Geometry/convex_findmax.cpp}
+					\inputminted{cpp}{src/Geometry/geomermertry.cpp}
+
+				\subsection{凸包}
+					\inputminted{cpp}{src/Geometry/convex_hull.cpp}
 				
 
 				
@@ -229,7 +252,9 @@
 				\subsection{$O(n ^ 2)$ Ear Clipping 三角剖分}
 				\inputminted{cpp}{src/Geometry/Triangulation.cpp}
 				\subsection{单插入动态凸包}
-				\inputminted{cpp}{src/Geometry/dynamic_convex_hull.cpp}
+					\inputminted{cpp}{src/Geometry/dynamic_convex_hull.cpp}
+				\subsection{单插入动态凸包-我的实现}
+					\inputminted{cpp}{src/Geometry/dynamic_convex_hull_my.cpp}
 				\input
 					% \subsection{凸包快速询问}
 					% \inputminted{cpp}{src/Geometry/logconvexhull.cpp}
@@ -265,8 +290,8 @@
 				%\inputminted{cpp}{src/Geometry/长方体表面两点最短距离.cpp}
 				\subsection{圆上整点}
 					\inputminted{cpp}{src/Geometry/圆上整点.cpp}
-				\subsection{三相之力}
-				\inputminted{cpp}{src/Geometry/三角形.cpp}
+				\subsection{辛普森积分}
+				\inputminted{cpp}{src/Geometry/辛普森.cpp}
 				\subsection{相关公式}
 					\input{src/Geometry/Formula(Saga).tex}
 				\subsection{三维几何基础操作}
@@ -275,12 +300,10 @@
 					\inputminted{cpp}{src/Geometry/三维凸包.cpp}
 				\subsection{最小覆盖球}
 					\inputminted{cpp}{src/Geometry/最小覆盖球.cpp}
-				%	\newpage
-					
 			\section{Tree \& Graph}
-				\subsection{Hopcroft-Karp $O(\sqrt{V} E)$}
-					\inputminted[highlightlines={5,9}]{cpp}{src/TreeandGraph/hk_skip2004.cpp}
-				\subsection{Hungarian $O(V E / w)$}
+				% \subsection{Hopcroft-Karp $O(\sqrt{V} E)$}
+				% 	\inputminted[highlightlines={5,9}]{cpp}{src/TreeandGraph/hk_skip2004.cpp}
+				\subsection{Hungarian 匈牙利算法 $O(V E / w)$}
 					\inputminted{cpp}{src/TreeandGraph/Hungarian.cpp}
 				\subsection{Shuffle 一般图最大匹配 $O(V E)$}
 					\inputminted{cpp}{src/TreeandGraph/一般图最大匹配-shuffle.cpp}
@@ -294,11 +317,11 @@
 					\inputminted{cpp}{src/TreeandGraph/KM.cpp}
 				\subsection{欧拉回路}
 				\inputminted{cpp}{src/TreeandGraph/欧拉回路.cpp}
-				%\subsection{Blossom 一般图带权最大匹配 $O(|V|^3)$}
-				%\inputminted{cpp}{src/TreeandGraph/Blossom.cpp}
-				\subsection{2-SAT, 强连通分量 / Bitset Kosaraju}
-					\inputminted{cpp}{src/TreeandGraph/2-sat.cpp}
-					\inputminted{cpp}{src/TreeandGraph/kosaraju.cpp}
+				\subsection{Blossom 一般图带权最大匹配 $O(|V|^3)$}
+				\inputminted{cpp}{src/TreeandGraph/Blossom.cpp}
+				% \subsection{2-SAT, 强连通分量 / Bitset Kosaraju}
+				% 	\inputminted{cpp}{src/TreeandGraph/2-sat.cpp}
+				% 	\inputminted{cpp}{src/TreeandGraph/kosaraju.cpp}
 				\subsection{Tarjan 点双，边双}
 					\inputminted{cpp}{src/TreeandGraph/Tarjan.cpp}
 				\subsection{Dominator Tree 支配树}
@@ -310,20 +333,21 @@
 					\inputminted[highlightlines={8,30}]{cpp}{src/TreeandGraph/Dinic.cpp}
 				\subsection{原始对偶费用流}
 					\inputminted[highlightlines={2,3,22,25,28,31,42,43}]{cpp}{src/TreeandGraph/多路增广费用流.cpp}
+					
 				%\subsection{K短路}
 				%\inputminted{cpp}{src/TreeandGraph/K短路.cpp}
 				%\subsection{动态 MST}
 				%\inputminted{cpp}{src/TreeandGraph/完全动态MST.cpp}
-				%\subsection{三元环}
-				%\inputminted{cpp}{src/TreeandGraph/三元环.cpp}
+				\subsection{四元环}
+				\inputminted{cpp}{src/TreeandGraph/四元环.cpp}
 				%\subsection{平面图转对偶图}
 				%\inputminted{cpp}{src/TreeandGraph/平面图转对偶图.cpp}
 				%\subsection{最小乘积生成树}
 				%\inputminted{cpp}{src/TreeandGraph/最小乘积生成树.cpp}
 				%\subsection{树同构}
 				%\inputminted{cpp}{src/TreeandGraph/树同构.cpp}
-				\subsection{虚树}
-				\inputminted{cpp}{src/TreeandGraph/虚树.cpp}
+				% \subsection{虚树}
+				% \inputminted{cpp}{src/TreeandGraph/虚树.cpp}
 				%\subsection{动态最小生成树}
 				%\inputminted{cpp}{src/TreeandGraph/DynamicMST.cpp}
 				\input{src/tbr/网络流总结.tex}
@@ -355,19 +379,15 @@
 					\input{src/TreeandGraph/shanghai19.tex}
 
 			\section{Data Structure}
-				\subsection{非递归线段树}
-					% \subsubsection{区间加，区间求和}
-					% 	\inputminted{cpp}{src/DataStructure/非递归线段树求和.cpp}
-					\subsubsection{区间加，区间求最大值}
-						\inputminted{cpp}{src/DataStructure/非递归线段树求最大值.cpp}
-				\subsection{点分治}
-					\inputminted{cpp}{src/DataStructure/点分治.cpp}
+
 				% \subsection{KD 树}
 				% 	\inputminted{cpp}{src/DataStructure/KD tree.cpp}
+				% \subsection{GBT 全局平衡二叉树}
+				%	\inputminted{cpp}{src/DataStructure/GBT-kzc.cpp}
 				\subsection{LCT 动态树}
-					\inputminted{cpp}{src/DataStructure/LCT.cpp}
-				\subsection{可持久化 Treap}
-					\inputminted{cpp}{src/DataStructure/可持久化treap-zmc.cpp}
+					\inputminted{cpp}{src/DataStructure/LCT-kzc.cpp}
+				% \subsection{可持久化 Treap}
+				%	\inputminted{cpp}{src/DataStructure/可持久化treap-zmc.cpp}
 				% \subsection{有旋 Treap}
 				% 	\inputminted{cpp}{src/DataStructure/有旋treap.cpp}
 			
@@ -376,8 +396,8 @@
 					\inputminted{cpp}{src/String/最小表示法.cpp}
 				\subsection{Manacher}
 					\inputminted{cpp}{src/String/Manacher.cpp}
-				\subsection{KMP, exKMP}
-					\inputminted{cpp}{src/String/KMP.cpp}
+				% \subsection{KMP, exKMP}
+				% 	\inputminted{cpp}{src/String/KMP.cpp}
 				% \subsection{exKMP (zjj)}
 				% 	\inputminted{cpp}{src/zjj/exkmp.cpp}
 				\subsection{AC 自动机}
@@ -387,16 +407,17 @@
 					\inputminted{cpp}{src/String/Lyndon Word.cpp}
 				\subsection{后缀自动机}
 					\inputminted{cpp}{src/String/SAM.cpp}
-				\subsection{SAMSA \& 后缀树}
-					\inputminted{cpp}{src/String/SAMSA.cpp}
+				% \subsection{SAMSA \& 后缀树}
+					% \inputminted{cpp}{src/String/SAMSA.cpp}
 				\subsection{后缀数组}
 					\inputminted{cpp}{src/String/SA.cpp}
-				\subsection{Suffix Balanced Tree 后缀平衡树}
-					\inputminted{cpp}{src/String/后缀平衡树.cpp}
+				% \subsection{Suffix Balanced Tree 后缀平衡树}
+				% 	\inputminted{cpp}{src/String/后缀平衡树.cpp}
 				%\subsection{Total LCS 子串对目标求 LCS}
 				%\inputminted{cpp}{src/String/Total LCS.cpp}
 				\subsection{广义在线 SAM}
 				\inputminted{cpp}{src/String/generalizedSAM.cpp}
+
 				\subsection{回文树}
 					0 的子树是长为偶数的串, 1 的子树是长为奇数的. 0 代表空串, 1 没有意义.
 					\inputminted{cpp}{src/String/PAM.cpp}
@@ -404,19 +425,18 @@
 					\inputminted{cpp}{src/String/Runs.cpp}
 				%\subsection{双端插入回文树 (zjj)}
 				%\inputminted{cpp}{src/String/PAM_bidirectional.cpp}
-				\subsection{字符串 Hash}
-				\texttt{\input{|"python src/Miscellany/randomprimes.py 3e2 1e6 1e12 1e13 2e13 1e15 1e17 5e17 1e18 2e18"}}
-				\inputminted{cpp}{src/String/hash.cpp}	
+				% \subsection{字符串 Hash}
+				% \texttt{\input{|"python src/Miscellany/randomprimes.py 3e2 1e6 1e12 1e13 2e13 1e15 1e17 5e17 1e18 2e18"}}
+				% \inputminted{cpp}{src/String/hash.cpp}	
 				\subsection{String Conclusions}
 					\input{src/tbr/string-Conclusions.tex}
-			\newpage
 			\section{Math 数学}
 				\subsection{Long Long $O(1)$ 乘, Barrett}
 					\inputminted{cpp}{src/Miscellany/LLFPM.cpp}
-				\subsection{exgcd, 逆元}
-					\input{src/Math/exgcd.tex}
-					\inputminted{cpp}{src/Math/exgcd.cpp}
-					递推逆元: $\operatorname{inv}(i) \equiv (P - P / i) \cdot \operatorname{inv}(P \bmod i)$
+				% \subsection{exgcd, 逆元}
+				% 	\input{src/Math/exgcd.tex}
+				% 	\inputminted{cpp}{src/Math/exgcd.cpp}
+				% 	递推逆元: $\operatorname{inv}(i) \equiv (P - P / i) \cdot \operatorname{inv}(P \bmod i)$
 				\subsection{CRT 中国剩余定理}
 					\inputminted{cpp}{src/Math/CRT_lbn.cpp}
 				\subsection{Miller Rabin, Pollard Rho}
@@ -431,34 +451,40 @@
 					\inputminted{cpp}{src/zjj/euclid.cpp}
 				\subsection{平方剩余}
 					\inputminted{cpp}{src/Math/平方剩余.cpp}
-				% \subsection{BSGS 离散对数}
-				% \inputminted{cpp}{src/Math/BSGS.cpp}
+				\subsection{BSGS 离散对数}
+					\inputminted{cpp}{src/Math/BSGS.cpp}
 				\subsection{线性同余不等式}
 					\inputminted{cpp}{src/Math/线性同余不等式.cpp}
+				\subsection{min25 筛求 $\pi(n)$}
+					\inputminted{cpp}{src/Math/PrimesCounter-kzc.cpp}
+				\subsection{任意模数前缀质数乘积}
+					\inputminted{cpp}{src/Math/任意模数前缀质数积-kzc.cpp}
 				% \subsection{min25 筛}
 				% \inputminted{cpp}{src/Math/TEES.cpp}
 				\subsection{原根}
 				% \inputminted{cpp}{src/Math/原根.cpp
 					\input{src/tbr/阶和原根.tex}
-				\subsection{FFT}
-					\inputminted{cpp}{src/Math/FFT.cpp}
-				\subsection{NTT}
-					\inputminted{cpp}{src/Math/NTT.cpp}
-				\subsection{MTT 任意模数卷积}
-					\inputminted[highlightlines={24,27}]{cpp}{src/Math/MTT.cpp}
-				\subsection{多项式运算}
-					\subsubsection{多项式求逆\ 开根\ ln exp}
-						\inputminted{cpp}{src/Math/多项式运算.cpp}
-					\subsubsection{多项式除法\ 取模}
-						需要抄求逆。
-						\inputminted{cpp}{src/Math/多项式取模.cpp}
-					\subsubsection{多点求值}
-						需要抄取模。
-						\inputminted{cpp}{src/Math/多点求值.cpp}
-					\subsubsection{插值}
-						\input{src/Math/插值.tex}
-					% \subsubsection*{快速插值}
-					% 	\input{src/Math/快速插值.tex}
+				% \subsection{FFT}
+				% 	\inputminted{cpp}{src/Math/FFT.cpp}
+				% \subsection{NTT}
+				% 	\inputminted{cpp}{src/Math/NTT.cpp}
+				% \subsection{MTT 任意模数卷积}
+				% 	\inputminted[highlightlines={24,27}]{cpp}{src/Math/MTT.cpp}
+				% \subsection{多项式运算}
+				% 	\subsubsection{多项式求逆\ 开根\ ln exp}
+				% 		\inputminted{cpp}{src/Math/多项式运算.cpp}
+				% 	\subsubsection{多项式除法\ 取模}
+				% 		需要抄求逆。
+				% 		\inputminted{cpp}{src/Math/多项式取模.cpp}
+				% 	\subsubsection{多点求值}
+				% 		需要抄取模。
+				% 		\inputminted{cpp}{src/Math/多点求值.cpp}
+				% 	\subsubsection{插值}
+				% 		\input{src/Math/插值.tex}
+				% 	\subsubsection*{快速插值}
+				% 		\input{src/Math/快速插值.tex}
+				\subsection{多项式}
+					\inputminted{cpp}{src/Math/多项式-kzc.cpp}
 				\subsection{线性递推}
 					\subsubsection*{$O(k^2 \log n)$}
 						\inputminted{cpp}{src/Math/线性递推.cpp}
@@ -469,8 +495,8 @@
 						\inputminted{cpp}{src/Math/快速线性递推-多项式取模.cpp}
 				\subsection{Berlekamp-Massey 最小多项式}
 					\input{src/Math/Berlekamp-Massey.tex}
-				\subsection{FWT}
-					\inputminted{cpp}{src/Math/FWT.cpp}
+				% \subsection{FWT}
+				%	\inputminted{cpp}{src/Math/FWT.cpp}
 				% \subsection{FFT NTT FWT 多项式操作}
 				% 	\inputminted{cpp}{src/Math/FFT NTT FWT.cpp}
 				\subsection{K 进制 FWT}
@@ -485,30 +511,14 @@
 					\inputminted{cpp}{src/Math/Simplex.cpp}
 				\subsection{高斯消元最小范数解}
 					\inputminted{cpp}{src/Geometry/minnorm_gauss.cpp}
-				%\newpage
 				\subsection{Pell 方程}
 					\inputminted{cpp}{src/Math/Pell方程.cpp}
 				\subsection{解一元三次方程}
 					\inputminted{cpp}{src/Math/解一元三次方程.cpp}
-				\subsection{自适应 Simpson}
-					\inputminted{cpp}{src/Math/Simpson.cpp}
-				%\subsection{Schreier-Sims 求排列群的阶}
-				%\inputminted{cpp}{src/Math/Schreier-Sims.cpp}
-		
-			
-			\section{Appendix}
-				\begin{spacing}{0.4}
-				\subsection{Formulas 公式表}
-					\input{src/tbr/appendix-Formula.tex}
-				\subsection{Calculus, Integration Table 导数积分表}
-					\input{src/TipsandHints/CalculusTable.tex}
-					\input{src/TipsandHints/IntegrationTable_NewMeta.tex}
-			%	\subsection{Java Template}
-			%		\inputminted{java}{src/Miscellany/Main.java}
-				\subsection{Python Hint}
-					\inputminted{python}{src/Miscellany/py.py}
-				\end{spacing}
-
+				% \subsection{自适应 Simpson}
+				%	\inputminted{cpp}{src/Math/Simpson.cpp}
+				% \subsection{Schreier-Sims 求排列群的阶}
+				%	\inputminted{cpp}{src/Math/Schreier-Sims.cpp}
 			\section{Miscellany}
 				\subsection{Zeller 日期公式}
 					\inputminted{cpp}{src/Miscellany/日期公式.cpp}
@@ -520,43 +530,24 @@
 				\subsubsection{四边形不等式}
 					\inputminted{cpp}{src/Miscellany/2D1D.cpp}
 					\input{src/tbr/树形背包优化.tex}
-				%\subsection{Dancing Links 精确覆盖搜索}
-				%\inputminted{cpp}{src/Miscellany/DLX.cpp}
+				\subsection{Dancing Links 精确覆盖搜索}
+					\inputminted{cpp}{src/Miscellany/DLX.cpp}
 				\subsubsection{$O(n \cdot \max a_i)$ Subset Sum}
 					\inputminted{cpp}{src/yzh/Subset Sum.cpp}
-
-				\newpage
 				\subsection{Hash Table}
 					\inputminted[highlightlines={4,15,17,18}]{cpp}{src/DataStructure/hashmap.cpp}
 				\subsection{基数排序}
 					\inputminted{cpp}{src/Miscellany/RadixSort.cpp}
 				\subsection{Hacks: O3, 读入优化, Bitset, builtin}
 					\inputminted{cpp}{src/Miscellany/hack.cpp}
-				\subsection{试机赛与纪律文件}
-				\begin{spacing}{0.3}
-					\input{src/TipsandHints/discipline.tex}
-				\end{spacing}
-				\subsection{Constant Table 常数表}
-				\label{randomprimes}
-				\begin{small}
-					\setlength{\parindent}{0em}\setlength{\parskip}{0em}\renewcommand{\baselinestretch}{.8}
-					\texttt{\input{|"python src/Miscellany/randomprimes.py 500 1e3 3e4 1e5 3e5 1e6 2e6 5e6 1e7 2e7 1e9 2e9"}}
-					\texttt{\textbf{NTT} 976224257 r=3 (20)
-					985661441 r=3 (22)
-					998244353 r=3 (23)\\
-					1004535809 r=3 (21)
-					1007681537 r=3 (20)
-					1012924417 r=5 (21)\\
-					1045430273 r=3 (20)
-					1051721729 r=6 (20)
-					1053818881 r=7 (20)				
-					}
-				\end{small}
-				\input{src/TipsandHints/Addon.tex}
-				\subsection*{Vimrc, Bashrc}
-				\inputminted{vim}{src/Miscellany/vimrc}
-				\inputminted{sh}{src/Miscellany/bashrc}
-				VSCode: 打开自动保存
+				% \subsection{试机赛与纪律文件}
+				% \begin{spacing}{0.3}
+				% 	\input{src/TipsandHints/discipline.tex}
+				% \end{spacing}
+				% \subsection*{Vimrc, Bashrc}
+				% \inputminted{vim}{src/Miscellany/vimrc}
+				% \inputminted{sh}{src/Miscellany/bashrc}
+				% VSCode: 打开自动保存
 		% insert Miscellany/Grid_Paper.pdf
 		% \newpage
 		%	\subsection*{Delaunay 三角剖分}

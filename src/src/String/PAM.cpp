@@ -1,25 +1,24 @@
-int len[N], fail[N], go[N][26], last, pam_cnt; char s[N];
-int dif[N], slink[N], g[N]; // 最小回文划分相关的 dp
-void clgo(int x){memset(go[x], 0, sizeof(go[x]));}
-void init(){ fail[0] = pam_cnt = 1; len[1] = -1;
-	last = 0; clgo(0); clgo(1);}
-int getfail(int n, int p){
-	while (s[n - len[p] - 1] != s[n]) p = fail[p];
-	return p;}
-void extend(int n) {// 1 - base
-	int p = getfail(n, last), c = s[n] - 'a';
-	if (!go[p][c]) { int q = ++pam_cnt, now = p;
-		clgo(q);
-		len[q] = len[p] + 2;
-		p = getfail(n, fail[p]);
-		fail[q] = go[p][c]; last = go[now][c] = q;
-		dif[q] = len[q] - len[fail[q]];
-		slink[q] = dif[q] == dif[fail[q]] ? 
-		slink[fail[q]] : fail[q];} else last = go[p][c];}
-void solve(){
-	for(int x = last; x > 1; x = slink[x]){
-		g[x] = dp[i - len[slink[x]] - dif[x]];
-		if(dif[x] == dif[fail[x]]) g[x] <- g[fail[x]];
-		dp[i] <- g[x]; } }
-//双端插入:前缀后缀分别写一个last和getfail,回文所以只需要维护回文后缀,当last=串长的时候两个last要等于整个串
-//去均摊:quick[x][c]表示x的最长真回文后缀能匹配上c,初始化quick[0]全为1
+struct PAM{
+	char s[N];
+	int ch[N][26],fail[N],nm[N],len[N],cnt,tot;
+	void intt(){
+		cnt=tot=1;
+		fail[0]=1,fail[1]=0,len[0]=0,len[1]=-1;
+		fill(ch[0],ch[0]+26,0),fill(ch[1],ch[1]+26,0); }
+	int get_pre(string& s,int ct,int wei){
+		while(wei-len[ct]<=0||s[wei-len[ct]-1]!=s[wei])   
+			ct=fail[ct];
+		return ct; }
+	void palid_tr(string s){
+		tot=1;
+		int sz=s.size();
+		for(int i=0;i<sz;i++){
+			int ct=get_pre(s,tot,i);
+			if(!ch[ct][s[i]-'a']){
+				cnt++;
+				fill(ch[cnt],ch[cnt]+26,0);
+				nm[cnt]=0; len[cnt]=len[ct]+2;
+				fail[cnt]=ch[get_pre(s,fail[ct],i)][s[i]-'a'];
+				ch[ct][s[i]-'a']=cnt; }
+			tot=ch[ct][s[i]-'a'];
+			nm[tot]=nm[fail[tot]]+1; } } };

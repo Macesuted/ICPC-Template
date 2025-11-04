@@ -5,5 +5,4 @@ for (int len = 2; len <= n; ++len) {
 		for (int k = m[l][r - 1]; k <= m[l + 1][r]; ++k) {
 			if (f[l][r] > f[l][k] + f[k + 1][r] + w(l, r)) {
 				f[l][r] = f[l][k] + f[k + 1][r] + w(l, r);
-				m[l][r] = k;
-	} } }
+				m[l][r] = k; } } }

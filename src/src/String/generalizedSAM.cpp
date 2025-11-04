@@ -1,29 +1,39 @@
-struct SAM{
-int tot,fail[MM],len[MM],t[MM][26];
-SAM(){tot=1;}
-int insert(int c,int last){
-	if(t[last][c]){
-		int p=last,q=t[p][c];
-		if(len[p]+1==len[q])return q;
-		else { int nq=++tot;
-			fail[nq]=fail[q];fail[q]=nq;
-			len[nq]=len[p]+1;memcpy(t[nq],t[q],sizeof(t[q]));
-			for(;p && t[p][c]==q;p=fail[p])t[p][c]=nq;
-			//可以直接复制下面的代码。
-			return nq; } }
-	int p=last,np=++tot;
-	len[np]=len[p]+1;
-	for(;p && !t[p][c];p=fail[p])t[p][c]=np;
-	if(!p)fail[np]=1;
-	else {
-		int q=t[p][c];
-		if(len[q]==len[p]+1)fail[np]=q;
-		else { int nq=++tot;
-			fail[nq]=fail[q];fail[q]=nq;
-			len[nq]=len[p]+1;memcpy(t[nq],t[q],sizeof(t[q]));
-			for(;p && t[p][c]==q;p=fail[p])t[p][c]=nq;
-			fail[np]=nq; } }
-	return np; } }sam;
-// scanf("%s",st+1);int slen=strlen(st+1);
-// int last=1;
-// for(int j=1;j<=slen;j++)last=sam.insert(st[j]-'a',last);
+struct exSAM{
+	vector<vector<int>> ch;
+	vector<int> link,len;
+	vector<int> cnt;
+	int mo;//有几个字符
+	int tot;
+	int pre;
+	exSAM(int a=0,int b=0){
+		mo=b,tot=1,pre=1,ch.resize(2*a+2),ch[1].resize(mo);
+		link.resize(2*a+2),len.resize(2*a+2),cnt.resize(2*a+2);}
+	void insert(string s){ pre=1; for(auto i:s) insert(i-'a'); }
+	void insert(int c){
+		if(ch[pre][c]){
+			int p=pre,q=ch[p][c];
+			if(len[p]+1==len[q])    {pre=q;return ;}
+			else{
+				int ad=++tot;
+				ch[tot].resize(mo),len[ad]=len[p]+1;
+				link[ad]=link[q],link[q]=ad;
+				while(p&&ch[p][c]==q)ch[p][c]=ad, p=link[p];
+				for(int i=0;i<mo;i++) ch[ad][i]=ch[q][i];
+				pre=ad;return ; }
+		}else{
+			int nxt=++tot;
+			ch[tot].resize(mo);
+			cnt[nxt]=1,len[nxt]=len[pre]+1;
+			int p=pre;
+			while(p&&!ch[p][c])ch[p][c]=nxt,p=link[p];
+			if(p==0)  link[nxt]=1;
+			else{
+				int q=ch[p][c];
+				if(len[q]==len[p]+1)  link[nxt]=q;
+				else{
+					int ad=++tot;
+					ch[tot].resize(mo),len[ad]=len[p]+1;
+					link[ad]=link[q],link[q]=link[nxt]=ad;
+					while(p&&ch[p][c]==q)ch[p][c]=ad,p=link[p];
+					for(int i=0;i<mo;i++)   ch[ad][i]=ch[q][i]; } }
+			pre=nxt; } } };

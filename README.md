@@ -1,10 +1,12 @@
-人生不过醒时梦一场
+# ICPC-Template
 
-一身胆色和热肠
+Problem Sheet Coming: AC Field Charging  
+使题来袭：AC 立场全开
 
-若不衣锦不还乡
+Forked from [fstqwq/Nemesis](https://github.com/fstqwq/Nemesis).
 
 ---
+
 ## Requirements:
 
 ### Package minted

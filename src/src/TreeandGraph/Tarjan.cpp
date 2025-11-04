@@ -1,40 +1,80 @@
-/** 求割边 **/
-// 注意！建立边双树或者圆方树后【边表大小】是否开够
-// 求边双：无视掉 bri 后搜出每个连通块，记得多测
-int DFN[N], low[N], dfscnt; // clear DFN low bri dfscnt
-bool bri[M << 1]; // 注意此处是边数
-void tarjan(int x, int last) { // last 是边
-	DFN[x] = low[x] = ++dfscnt;
-	for (int i = head[x], d; i; i = h[i].next) {
-		d = h[i].node;
-		if (!DFN[d]) {
-			tarjan(d, i);
-			low[x] = min(low[x], low[d]);
-			if (low[d] > DFN[x]) bri[i] = bri[i ^ 1] = 1;
-		} else if (DFN[d] < DFN[x] && ((i ^ 1) != last))
-			low[x] = min(low[x], DFN[d]); } }
-/** 建立圆方树+求割点 **/
-int is_cut[N], DFN[N], low[N], dfscnt, pcnt;
-int stk[N], dep; // clear DFN low is_cut dfscnt, let pcnt=n
-void tarjan(int x, int fa) {
-	int child = 0;
-	DFN[x] = low[x] = ++dfscnt; stk[++dep] = x;
-	#define head org // org 是原图表头，tr 是圆方树表头
-	for (int i = head[x], d; i; i = h[i].next) {
-		d = h[i].node;
-		if (!DFN[d]) {
-			++child; tarjan(d, x);
-			low[x] = min(low[x], low[d]);
-			if (low[d] >= DFN[x]) {
-				is_cut[x] = true;
-				++pcnt; // square node index
-				int j = 0, sz = 1;
-				do {
-					j = stk[dep--];
-					addedge(pcnt, j, tr);
-					++sz;
-				} while (j != d);
-				addedge(pcnt, x, tr); }
-		} else if (DFN[d] < low[x]) low[x] = DFN[d]; }
-	#undef head
-	if (!fa && child == 1) is_cut[x] = false; }
+//返回的vector<vector<int>> 为每个scc值有什么点，scc从0开始
+vector<vector<int>> get_scc(const vector<vector<int>>& ve){
+	int n=ve.size()-1;
+	vector<bool> done(n+1);vector<int> pos(n+1,-1),stack;
+	vector<vector<int>> res;
+	function<int(int)> dfs=[&](int u){
+		int low=pos[u]=stack.size();
+		stack.push_back(u);
+		for(auto i:ve[u]) if(!done[i])
+			low=min(low,~pos[i]?pos[i]:dfs(i));
+		if(low==pos[u]){
+			res.emplace_back(stack.begin()+low,stack.end());
+			for(auto i:res.back())  done[i]=1;
+			stack.resize(low); }
+		return low; };
+	for(int i=1;i<=n;i++)  if(!done[i]) dfs(i);   
+	reverse(res.begin(),res.end());
+	return res; }
+vector<bool> get_cut_point(const vector<vector<int>>& ve){
+	int n=ve.size()-1;
+	vector<bool> done(n+1);vector<int> pos(n+1,-1);
+	vector<int> low(n+1,-1);vector<bool> pot(n+1);
+	int cnt=0;
+	function<int(int,int)> dfs=[&](int u,int rt){
+		low[u]=pos[u]=++cnt;
+		int son=0;
+		done[u]=true;
+		bool flag=false;
+		for(auto i:ve[u]){
+			if(done[i]) low[u]=min(low[u],pos[i]);
+			else{
+				son++;
+				low[u]=min(low[u],dfs(i,rt));
+				if(low[i]==pos[u])  flag=true; } }
+		if(((rt==u)&&son>=2)||(rt!=u&&flag))    pot[u]=1;
+		return low[u]; };
+	for(int i=1;i<=n;i++)   if(!done[i])    dfs(i,i);
+	return pot; } //是割点为true
+vector<vector<int>> get_scc_undirect_crt(vector<vector<int>> ve){//圆方树，1~n为原来的点,n+1~n+scc为scc点
+	int n=ve.size()-1;
+	vector<bool> done(n+1);vector<int> pos(n+1,-1),stack;
+	vector<vector<int>> res;
+	int rt=0;
+	function<int(int)> dfs=[&](int u){
+		done[u]=1;
+		int low=pos[u]=stack.size();
+		stack.push_back(u);
+		int son=0;
+		for(auto i:ve[u])
+			if(!done[i]){
+				son++;
+				int num=dfs(i);
+				low=min(low,num);
+				if(num==pos[u]){
+					vector<int> pot;
+					while(stack.back()!=i) pot.push_back(stack.back()), stack.pop_back();
+					pot.push_back(i);stack.pop_back();
+					pot.push_back(u);res.push_back(pot); }
+			} else low=min(low,pos[i]);
+		if(u==rt&&son==0)   res.push_back(vector<int>(1,u));
+		return low; };
+	for(int i=1;i<=n;i++)  {if(!done[i]) {rt=i;dfs(i);}}  
+	int sz=res.size();
+	vector<vector<int>> tr(n+sz+1);
+	for(int i=0;i<sz;i++)for(auto j:res[i]){
+		// cerr<<i<<' '<<j<<'\n';
+		tr[j].push_back(i+n+1); tr[i+n+1].push_back(j); }
+	return tr; }
+//分组方法
+vector<vector<int>> re=get_scc_undirect_crt(ve);
+auto dfs=[&](auto self,int u,int v,int dp)->void {
+	fa[u]=v;
+	for(auto i:re[u])if(i!=v)self(self,i,u,dp+1); };
+dfs(dfs,1,0,0);
+vector<int> edge_scc(m+1);
+for(int i=1;i<=n;i++)for(auto [j,edge_num]:ve[i]){
+	if(i<j) continue;
+	if(fa[i]==fa[j])    edge_scc[edge_num]=fa[i]; 
+	else if(fa[fa[i]]==j)  edge_scc[edge_num]=fa[i]; 
+	else edge_scc[edge_num]=fa[j]; }

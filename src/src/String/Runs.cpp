@@ -1,34 +1,33 @@
-struct Runs{
-    int l,r,p;
-};vector<Runs> run;
-bool operator==(Runs x,Runs y){return x.l==y.l && x.r==y.r;}
-int gl(int x,int y); // 求 $S[1,x],S[1,y]$ 的最长公共后缀
-int gr(int x,int y); // 求 $S[x,n],S[y,n]$ 的最长公共前缀
-//上面两个可以用 二分 + Hash 或者后缀数组实现。
-bool getcmp(int x,int y){//S[x,n]<S[y,n]
-	int len=gr(x,y);
-	return st[x+len]<st[y+len];}
-int ly[N];
-void lyndon(bool type){//后缀排序法求 Lyndon
-	stack<PII> stk;stk.push({n,n});ly[n]=n;
-	for(int i=n-1;i>=1;i--){
-		int now=i;
-		while(!stk.empty() && getcmp(i,stk.top().first)!=type)
-			now=stk.top().second,stk.pop();
-		ly[i]=now;
-		stk.push({i,now});
-	} }
-void getrun(){
-	for(int l=1;l<=n;l++){
-		int r=ly[l],ll=l,rr=r;
-		if(l!=1)ll-=gl(l-1,r);
-		if(r!=n)rr+=gr(l,r+1);
-		if(rr-ll+1>=2*(r-l+1))run.push_back({ll,rr,r-l+1}); } }
-void solve(){
-	st[n + 1] = '\0'; run.clear();
-	init();//Hash 或者 SA 的启动
-	for(int op=0;op<=1;op++){//0正常字典序,1反序
-		lyndon(op); getrun(); }
-	sort(run.begin(),run.end(),[](Runs x, Runs y){
-        return x == y ? x.p < y.p : (x.l != y.l ? x.l < y.l : x.r < y.r);});
-	run.erase(unique(run.begin(),run.end()),run.end()); }
+//runs定义(l,r,len)为r-l+1>=2*len且对于任意x+len<=r&&x>=l有s[x]==s[x+len]且len为最小循环节且runs无法再向左右扩展
+//runs的数量为O(n),runs的len总和为O(n)
+SuffixArray lcp,lcs;
+vector<array<int,3>> get_runs(string& s){
+	int sz=s.size(); string t=s;
+	reverse(t.begin(),t.end());
+	lcp.intt(s),lcs.intt(t);
+	lcp.build_st(),lcs.build_st();
+	vector<array<int,3>> runs;
+	for(bool flag:{false,true}){
+		vector<int> lyn(sz,sz),st;
+		for(int i=0;i<sz;i++){
+			while(!st.empty()){
+				int t=st.back(),k=lcp.lcp_pz(i,t);
+				if(i+k<sz&&((s[i+k]>s[t+k])^flag)) break;
+				lyn[t]=i; st.pop_back(); }
+			st.push_back(i); }
+		for(int i=0;i<sz;i++){
+			int j=lyn[i]-1;
+			int le=i-lcs.lcp_pz(sz-i,sz-j-1)
+			int re=j+lcp.lcp_pz(i,j+1);
+			if(re-le+1>=2*(j-i+1))
+				runs.push_back({le-1,re-1,j-i+1});//下标从0开始
+		} }
+	sort(runs.begin(),runs.end());
+	runs.erase(unique(runs.begin(),runs.end()),runs.end());
+	return runs; }
+//本原不同的平方串数量为O(n),以下是O(nlogn)的枚举,因此需要对结果去重
+//方法是暴力枚举所有runs,平方串的长度为2*k*len,暴力枚举k然后枚举起点在[x,x+lz-1]中
+for(auto [x,y,lz]:runs){
+	for(int len=lz;x+2*len-1<=y;len+=lz){
+		for(int j=x;j+2*len-1<=y&&j<=x+lz-1;j++){
+			/*枚举起点j,平方串即为j~j+2*len-1*/ } } }

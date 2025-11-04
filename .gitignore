@@ -1,5 +1,5 @@
 .vscode
-src/_minted-main
+src/_minted
 src/*.aux
 src/*.synctex.gz
 src/*.log
