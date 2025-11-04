@@ -1,13 +1,2 @@
 .vscode
 src/_minted
-src/*.aux
-src/*.synctex.gz
-src/*.log
-src/*.toc
-*.synctex.gz
-*.aux
-*.toc
-*.log
-*.un~
-*.cpp~
-src/*.out
